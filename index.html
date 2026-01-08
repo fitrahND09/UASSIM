@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Website Pemerintah Provinsi Nusa Tenggara Barat"
+    />
+    <meta name="author" content="NTB Prov" />
+
+    <title>Provinsi NTB | Dashboard</title>
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="https://ntbprov.go.id/images/favicon.png"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/themify-icons-wc@1.0.0/css/themify-icons.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+    />
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Topbar & Header */
+      .topbar {
+        background: #fff;
+        border-bottom: 1px solid #eee;
+      }
+      .h7-topbar {
+        background: #004d40;
+        color: #fff;
+        padding: 5px 0;
+      }
+      .h7-nav-bar {
+        padding: 10px 0;
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 999;
+      }
+      .logo-box img {
+        max-height: 50px;
+        width: auto;
+      }
+
+      /* Navigation */
+      .main-nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      .main-nav li {
+        margin-left: 20px;
+        position: relative;
+      }
+      .main-nav a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+      .main-nav a:hover {
+        color: #28a745;
+      }
+
+      /* Dropdown Handling */
+      .main-nav ul li ul {
+        display: none;
+        position: absolute;
+        background: #fff;
+        min-width: 200px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        top: 100%;
+        left: 0;
+        z-index: 1000;
+        padding: 10px 0;
+        border-top: 3px solid #28a745;
+      }
+      .main-nav ul li:hover > ul {
+        display: block;
+      }
+      .main-nav ul li ul li {
+        margin: 0;
+        display: block;
+      }
+      .main-nav ul li ul li a {
+        display: block;
+        padding: 8px 15px;
+      }
+
+      /* Mobile Menu */
+      @media (max-width: 991px) {
+        .h7-nav-box {
+          display: none;
+          width: 100%;
+          position: absolute;
+          top: 70px;
+          left: 0;
+          background: white;
+          padding: 20px;
+          border-bottom: 2px solid #28a745;
+        }
+        .h7-nav-box.show {
+          display: block;
+        }
+        .main-nav ul {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .main-nav li {
+          margin: 10px 0;
+          width: 100%;
+        }
+        .main-nav ul li ul {
+          position: relative;
+          top: 0;
+          box-shadow: none;
+          border: none;
+          padding-left: 15px;
+          background: #f9f9f9;
+        }
+      }
+
+      /* Slider */
+      .slider2 .carousel-item {
+        height: 500px;
+        min-height: 300px;
+        background: no-repeat center center scroll;
+        background-size: cover;
+        position: relative;
+      }
+      .slider2 .bs-slider-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.4);
+      }
+      .slide-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #fff;
+        text-align: center;
+        width: 80%;
+      }
+
+      /* Cards */
+      .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .hover-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+      }
+
+      /* Service Icons */
+      .service-24 {
+        display: block;
+        padding: 30px;
+        text-align: center;
+        color: #333;
+        transition: 0.3s;
+        text-decoration: none;
+      }
+      .service-24:hover {
+        background: #28a745;
+        color: #fff;
+        border-radius: 5px;
+      }
+      .service-24 i {
+        font-size: 40px;
+        margin-bottom: 20px;
+        display: block;
+        color: #28a745;
+      }
+      .service-24:hover i {
+        color: #fff;
+      }
+
+      /* Footer */
+      .footer2 {
+        background: #1a1a1a;
+        color: #8d97ad;
+        padding: 40px 0;
+      }
+      .footer2 a {
+        color: #8d97ad;
+      }
+      .footer2 a:hover {
+        color: #fff;
+      }
+      .f2-topbar {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="main-wrapper">
+      <div class="topbar">
+        <div class="header7">
+          <div class="h7-topbar">
+            <div
+              class="container d-flex justify-content-between align-items-center font-14"
+            >
+              <div class="d-none d-md-block">
+                Selamat Datang di Website Provinsi NTB
+              </div>
+              <div class="d-flex align-items-center">
+                <form action="#" method="get" class="mr-3">
+                  <input
+                    type="text"
+                    class="form-control form-control-sm"
+                    placeholder="Cari..."
+                    style="border-radius: 20px; padding: 0 0.5rem; width: 150px"
+                  />
+                </form>
+                <div>
+                  <a href="#" class="text-white mr-2">ID</a> |
+                  <a href="#" class="text-white ml-2">EN</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="container relative">
+            <div
+              class="h7-nav-bar d-flex justify-content-between align-items-center"
+            >
+              <div class="logo-box">
+                <a href="index.html">
+                  <img
+                    src="https://ntbprov.go.id/images/185xNxlogo1.png.pagespeed.ic.Waya5BR9LJ.png"
+                    alt="NTB PROV"
+                  />
+                </a>
+              </div>
+
+              <button class="btn btn-success d-lg-none op-clo">
+                <i class="fas fa-bars"></i>
+              </button>
+
+              <nav class="h7-nav-box">
+                <div class="d-lg-none mb-3">
+                  <small
+                    ><i class="fa fa-envelope"></i>
+                    kominfotik@ntbprov.go.id</small
+                  ><br />
+                  <small><i class="fa fa-phone"></i> 0370-622373</small>
+                </div>
+                <div class="main-nav">
+                  <ul>
+                    <li><a href="pesonantb.html">Destinasi</a></li>
+                    <li>
+                      <a href="#">Profil <i class="fa fa-angle-down"></i></a>
+                      <ul>
+                        <li>
+                          <a href="https://ntbprov.go.id/profil-pimpinan"
+                            >Profil Pimpinan</a
+                          >
+                        </li>
+                        <li>
+                          <a href="https://ntbprov.go.id/profil-daerah"
+                            >Profil Daerah</a
+                          >
+                        </li>
+                        <li>
+                          <a
+                            href="https://ntbprov.go.id/profil-perangkat-daerah"
+                            >Profil Perangkat Daerah</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="#"
+                        >Data & Informasi <i class="fa fa-angle-down"></i
+                      ></a>
+                      <ul>
+                        <li>
+                          <a
+                            href="http://bpkad.ntbprov.go.id/pages/Transparansi%20Anggaran%20Daerah"
+                            target="_blank"
+                            >Transparansi Dareah</a
+                          >
+                        </li>
+                        <li>
+                          <a href="https://jdih.ntbprov.go.id/" target="_blank"
+                            >Produk Hukum</a
+                          >
+                        </li>
+                        <li>
+                          <a href="https://ntbprov.go.id/file-publikasi"
+                            >File Publikasi</a
+                          >
+                        </li>
+                        <li>
+                          <a href="https://ntbprov.go.id/buletin">Buletin</a>
+                        </li>
+                        <li><a href="https://ntbprov.go.id/news">Berita</a></li>
+                        <li>
+                          <a href="https://ntbprov.go.id/pengumuman"
+                            >pengumuman</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="#"
+                        >Layanan NTB <i class="fa fa-angle-down"></i
+                      ></a>
+                      <ul>
+                        <li>
+                          <a
+                            href="https://simpel.ntbprov.go.id/"
+                            target="_blank"
+                            >Simpel</a
+                          >
+                        </li>
+                        <li>
+                          <a href="http://care.ntbprov.go.id" target="_blank"
+                            >NTB Care</a
+                          >
+                        </li>
+                        <li>
+                          <a href="https://jdih.ntbprov.go.id/" target="_blank"
+                            >JDIH</a
+                          >
+                        </li>
+                        <li><a href="#" target="_blank">FLLAJ</a></li>
+                        <li>
+                          <a
+                            href="https://www.investasi-perizinan.ntbprov.go.id/"
+                            target="_blank"
+                            >Perizinan Online</a
+                          >
+                        </li>
+                        <li>
+                          <a
+                            href="https://emonev.ntbprov.go.id/"
+                            target="_blank"
+                            >E-Monev</a
+                          >
+                        </li>
+                        <li>
+                          <a
+                            href="https://lpse.ntbprov.go.id/eproc4/"
+                            target="_blank"
+                            >LPSE</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      <a href="#">Galeri <i class="fa fa-angle-down"></i></a>
+                      <ul>
+                        <li>
+                          <a href="https://ntbprov.go.id/gallery/foto">Foto</a>
+                        </li>
+                        <li>
+                          <a href="https://ntbprov.go.id/gallery/video"
+                            >Video</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="page-wrapper">
+        <section id="slider-sec" class="slider2">
+          <div
+            id="carouselExampleIndicators"
+            class="carousel slide"
+            data-ride="carousel"
+            data-interval="5000"
+          >
+            <ol class="carousel-indicators">
+              <li
+                data-target="#carouselExampleIndicators"
+                data-slide-to="0"
+                class="active"
+              ></li>
+              <li
+                data-target="#carouselExampleIndicators"
+                data-slide-to="1"
+              ></li>
+            </ol>
+            <div class="carousel-inner">
+              <div
+                class="carousel-item active"
+                style="
+                  background-image: url('https://ntbprov.go.id/images/xmain-slide.jpg.pagespeed.ic.0jcKre7uKT.jpg');
+                "
+              >
+                <div class="bs-slider-overlay"></div>
+                <div class="slide-text">
+                  <h1 class="font-weight-bold">
+                    SELAMAT DATANG DI PROVINSI NTB
+                  </h1>
+                  <p class="lead">
+                    Website Resmi Pemerintah Provinsi Nusa Tenggara Barat.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="carousel-item"
+                style="
+                  background-image: url('https://ntbprov.go.id/storage/banner/xUx7GwnFM5XYTTjLzUytrkTkysmglyP8uWDDgLOav.png.pagespeed.ic.Yf0_EgqyWw.png');
+                "
+              >
+                <div class="bs-slider-overlay"></div>
+                <div class="slide-text">
+                  <h1 class="font-weight-bold">TRANSPARANSI PUBLIK</h1>
+                  <p class="lead">
+                    Mendorong partisipasi dan akuntabilitas pemerintah.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <a
+              class="carousel-control-prev"
+              href="#carouselExampleIndicators"
+              role="button"
+              data-slide="prev"
+            >
+              <span
+                class="carousel-control-prev-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="sr-only">Previous</span>
+            </a>
+            <a
+              class="carousel-control-next"
+              href="#carouselExampleIndicators"
+              role="button"
+              data-slide="next"
+            >
+              <span
+                class="carousel-control-next-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="sr-only">Next</span>
+            </a>
+          </div>
+        </section>
+
+        <div class="py-5">
+          <div class="container">
+            <div class="row justify-content-center">
+              <div class="col-md-7 text-center">
+                <h2 class="title font-weight-bold mb-4">Video Terkini</h2>
+              </div>
+            </div>
+            <div class="owl-carousel owl-theme tcards">
+              <div class="item">
+                <div class="card border-0 shadow-sm">
+                  <iframe
+                    width="100%"
+                    height="200"
+                    src="https://www.youtube.com/embed/i7QrKYkwvKo"
+                    frameborder="0"
+                    allowfullscreen
+                  ></iframe>
+                  <div class="card-body p-3">
+                    <h6 class="font-weight-bold">Road To MXGP SAMOTA</h6>
+                  </div>
+                </div>
+              </div>
+              <div class="item">
+                <div class="card border-0 shadow-sm">
+                  <iframe
+                    width="100%"
+                    height="200"
+                    src="https://www.youtube.com/embed/6DJv809rwbg"
+                    frameborder="0"
+                    allowfullscreen
+                  ></iframe>
+                  <div class="card-body p-3">
+                    <h6 class="font-weight-bold">Pelantikan Kepala Daerah</h6>
+                  </div>
+                </div>
+              </div>
+              <div class="item">
+                <div class="card border-0 shadow-sm">
+                  <iframe
+                    width="100%"
+                    height="200"
+                    src="https://www.youtube.com/embed/xX8ofK6zTm0"
+                    frameborder="0"
+                    allowfullscreen
+                  ></iframe>
+                  <div class="card-body p-3">
+                    <h6 class="font-weight-bold">
+                      Launching Jalur Pendakian Senaru
+                    </h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white py-5 border-top">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-lg-7 mb-4">
+                <div class="card border-0 shadow-lg rounded overflow-hidden">
+                  <img
+                    src="storage\map\Nusa Tenggara Barat Map Chart.png"
+                    class="img-fluid"
+                    alt="Peta NTB"
+                    style="width: 100%; background: #e9ecef"
+                    loading="lazy"
+                  />
+                  <div class="card-footer bg-light text-center py-2">
+                    <small class="text-muted"
+                      ><i class="fas fa-map"></i> Peta Wilayah Administrasi Nusa
+                      Tenggara Barat</small
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-5 pl-lg-5">
+                <div
+                  class="pl-3 border-left border-success"
+                  style="border-left-width: 4px !important"
+                >
+                  <h3 class="font-weight-bold mb-3" style="color: #004d40">
+                    Mengenal "Bumi Gora"
+                  </h3>
+                  <p class="text-muted text-justify">
+                    <strong>Nusa Tenggara Barat (NTB)</strong> adalah permata di
+                    timur Indonesia. Membentang di antara dua pulau eksotis,
+                    yakni <strong>Lombok</strong> dan <strong>Sumbawa</strong>.
+                    Rumah bagi lebih dari 5 juta jiwa dengan harmoni budaya
+                    Sasak, Samawa, dan Mbojo (Sasambo).
+                  </p>
+                </div>
+                <div class="row mt-4 text-center">
+                  <div class="col-4">
+                    <div class="p-3 bg-light rounded h-100">
+                      <h4 class="font-weight-bold text-success mb-0">2</h4>
+                      <small class="text-muted">PULAU UTAMA</small>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="p-3 bg-light rounded h-100">
+                      <h4 class="font-weight-bold text-success mb-0">10</h4>
+                      <small class="text-muted">KAB/KOTA</small>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="p-3 bg-light rounded h-100">
+                      <h4 class="font-weight-bold text-success mb-0">5.5jt</h4>
+                      <small class="text-muted">PENDUDUK</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="py-5"
+          style="
+            background: url('https://ntbprov.go.id/images/xvideo-bg.jpg.pagespeed.ic.Y8Y1yjF3BH.jpg')
+              no-repeat center center/cover;
+          "
+        >
+          <div class="container">
+            <div class="row justify-content-center mb-4">
+              <div class="col-md-7 text-center text-white">
+                <h2>Layanan Digital NTB</h2>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card card-shadow h-100">
+                  <a href="https://simpel.ntbprov.go.id/" class="service-24">
+                    <i class="fas fa-bullseye"></i>
+                    <h6 class="ser-title">Simpel</h6>
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card card-shadow h-100">
+                  <a href="#" class="service-24">
+                    <i class="fas fa-bullhorn"></i>
+                    <h6 class="ser-title">NTB Care / Lapor</h6>
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card card-shadow h-100">
+                  <a href="#" class="service-24">
+                    <i class="fas fa-folder-open"></i>
+                    <h6 class="ser-title">PPID</h6>
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card card-shadow h-100">
+                  <a href="#" class="service-24">
+                    <i class="fas fa-gavel"></i>
+                    <h6 class="ser-title">JDIH</h6>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer2">
+        <div class="container">
+          <div
+            class="f2-topbar d-flex justify-content-between align-items-center"
+          >
+            <img
+              src="https://ntbprov.go.id/images/200xNxlogo.png.pagespeed.ic.7GgTdEbJtw.png"
+              alt="Logo NTB"
+              width="180"
+            />
+            <div class="text-right">
+              <span class="text-white">Diskominfotik NTB</span> © 2025
+            </div>
+          </div>
+
+          <div class="row pt-4">
+            <div class="col-lg-4 col-md-6 mb-4">
+              <h5 class="text-white mb-3">Visi</h5>
+              <p>Membangun Nusa Tenggara Barat Makmur Mendunia.</p>
+              <h5 class="text-white mt-4 mb-3">Link Penting</h5>
+              <ul class="list-unstyled">
+                <li>
+                  <a href="https://ntb.bps.go.id/" target="_blank">BPS NTB</a>
+                </li>
+                <li><a href="#">KADARING SIBI</a></li>
+              </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4 info-box">
+              <div class="d-flex mb-3">
+                <i class="fas fa-map-marker-alt mr-3 mt-1 text-success"></i>
+                <div>
+                  <p class="mb-0 text-white">Sekretariat Daerah Provinsi NTB</p>
+                  <small>Jl. Pejanggik No. 12, Mataram, NTB - 83122</small>
+                </div>
+              </div>
+              <div class="d-flex mb-3">
+                <i class="fas fa-clock mr-3 mt-1 text-success"></i>
+                <div>
+                  <small>Senin - Jumat: 07:30 - 16:00 WITA</small>
+                </div>
+              </div>
+              <div class="d-flex mb-3">
+                <i class="fas fa-phone mr-3 mt-1 text-success"></i>
+                <div>0370-622373</div>
+              </div>
+              <div class="d-flex">
+                <i class="fas fa-envelope mr-3 mt-1 text-success"></i>
+                <div>kominfotik@ntbprov.go.id</div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+              <div class="subscribe-box bg-dark p-1">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3945.158735749748!2d116.10839831478338!3d-8.580717993833292!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dcdbf62725e6e8d%3A0x4030bfbcaf7d0e0!2sKantor%20Gubernur%20Nusa%20Tenggara%20Barat!5e0!3m2!1sid!2sid!4v1677651234567!5m2!1sid!2sid"
+                  width="100%"
+                  height="250"
+                  style="border: 0"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                >
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <a
+        href="#"
+        class="btn btn-info btn-circle position-fixed"
+        style="
+          bottom: 20px;
+          right: 20px;
+          border-radius: 50%;
+          width: 50px;
+          height: 50px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 999;
+        "
+      >
+        <i class="fas fa-arrow-up"></i>
+      </a>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        // Inisialisasi Animasi Scroll
+        AOS.init();
+
+        // Inisialisasi Carousel Video
+        $(".tcards").owlCarousel({
+          loop: true,
+          margin: 20,
+          nav: false,
+          dots: true,
+          autoplay: true,
+          autoplayTimeout: 5000,
+          responsive: {
+            0: { items: 1 },
+            768: { items: 2 },
+            1000: { items: 3 },
+          },
+        });
+
+        // Toggle Mobile Menu
+        $(".op-clo").on("click", function () {
+          $(".h7-nav-box").toggleClass("show");
+        });
+
+        // Smooth Scroll ke Atas
+        $("a[href='#']").click(function (e) {
+          e.preventDefault();
+          $("html, body").animate({ scrollTop: 0 }, "slow");
+        });
+      });
+    </script>
+  </body>
+</html>

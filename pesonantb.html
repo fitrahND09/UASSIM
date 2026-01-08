@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <meta
+      name="description"
+      content="Ensiklopedia Lengkap Pariwisata dan Budaya Nusa Tenggara Barat"
+    />
+    <title>Pesona Bumi Gora | Ensiklopedia NTB</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+    />
+
+    <style>
+      /* --- STYLE KHUSUS --- */
+      :root {
+        --primary: #004d40;
+        --secondary: #ffc107;
+        --accent: #e9ecef;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        color: #333;
+        scroll-behavior: smooth;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Playfair Display", serif;
+      }
+
+      /* Hero Section */
+      .hero-header {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Rinjani_1.jpg/1920px-Rinjani_1.jpg");
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+      }
+
+      .hero-title {
+        font-size: 4rem;
+        font-weight: 700;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+      }
+
+      /* Sticky Navbar */
+      .sticky-nav {
+        position: sticky;
+        top: 0;
+        z-index: 1020;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-pills .nav-link {
+        color: var(--primary);
+        font-weight: 600;
+        border-radius: 20px;
+        padding: 10px 20px;
+      }
+
+      .nav-pills .nav-link.active {
+        background-color: var(--primary);
+        color: white;
+      }
+
+      /* Sections */
+      section {
+        padding: 80px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        color: var(--primary);
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background: var(--secondary);
+        margin: 15px auto 0;
+      }
+
+      /* Cards */
+      .custom-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        height: 100%;
+        background: white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .custom-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .card-img-wrapper {
+        height: 250px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .card-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .custom-card:hover .card-img-wrapper img {
+        transform: scale(1.1);
+      }
+
+      .badge-overlay {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: var(--secondary);
+        color: #000;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 0.8rem;
+      }
+
+      /* Map Section */
+      .info-box {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 15px;
+        border-left: 5px solid var(--primary);
+      }
+
+      /* Gallery Grid */
+      .gallery-item {
+        position: relative;
+        margin-bottom: 30px;
+        border-radius: 10px;
+        overflow: hidden;
+        height: 300px;
+      }
+
+      .gallery-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(to top, black, transparent);
+        color: white;
+        padding: 20px;
+      }
+    </style>
+  </head>
+
+  <body data-spy="scroll" data-target="#mainNav" data-offset="100">
+    <header class="hero-header">
+      <div class="container" data-aos="zoom-in">
+        <h4
+          class="text-uppercase letter-spacing-2 mb-3"
+          style="letter-spacing: 5px; color: var(--secondary)"
+        >
+          Explore Indonesia
+        </h4>
+        <h1 class="hero-title">Pesona Nusa Tenggara Barat</h1>
+        <p class="lead mt-3 mx-auto" style="max-width: 700px">
+          Menyelami keajaiban Bumi Gora, dari puncak Rinjani hingga kedalaman
+          laut Sumbawa. Surga budaya dan alam yang tak tertandingi.
+        </p>
+        <a
+          href="#wilayah"
+          class="btn btn-warning btn-lg mt-4 px-5 rounded-pill font-weight-bold shadow"
+          >Mulai Petualangan</a
+        >
+      </div>
+    </header>
+
+    <nav id="mainNav" class="navbar navbar-expand-md sticky-nav">
+      <div class="container">
+        <a class="navbar-brand font-weight-bold text-dark" href="#"
+          ><i class="fas fa-compass text-success"></i> NTB Encyclopedia</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbarNav"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ml-auto nav-pills">
+            <li class="nav-item">
+              <a class="nav-link active" href="#wilayah">Wilayah</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#alam">Flora & Fauna</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#wisata">Wisata</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#kuliner">Kuliner</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#budaya">Budaya</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Kembali</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section id="wilayah" class="bg-white">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">
+          Profil Wilayah & Geografi
+        </h2>
+
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4" data-aos="fade-right">
+            <img
+              src="storage/map/Nusa Tenggara Barat Map Chart.png"
+              class="img-fluid rounded shadow-lg"
+              alt="Peta NTB"
+            />
+          </div>
+          <div class="col-lg-6" data-aos="fade-left">
+            <div class="info-box">
+              <h3 class="h4 mb-4">Gerbang Nusa Tenggara</h3>
+              <p class="text-justify text-muted">
+                Provinsi NTB terdiri dari dua pulau utama yang besar, yaitu
+                <strong>Pulau Lombok</strong> dan
+                <strong>Pulau Sumbawa</strong>, serta dikelilingi oleh ratusan
+                pulau kecil yang disebut <em>Gili</em>.
+              </p>
+              <p class="text-justify text-muted">
+                Secara administratif, NTB terbagi menjadi 8 Kabupaten dan 2
+                Kota. Provinsi ini dikenal dengan julukan
+                <strong>"Bumi Gora"</strong> (Gogo Rancah), mencerminkan
+                semangat gotong royong dan pertanian lahan kering yang tangguh.
+              </p>
+
+              <div class="row mt-4 text-center">
+                <div class="col-4">
+                  <i class="fas fa-mountain fa-2x text-success mb-2"></i>
+                  <h5 class="font-weight-bold">3.726m</h5>
+                  <small>Puncak Rinjani</small>
+                </div>
+                <div class="col-4">
+                  <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                  <h5 class="font-weight-bold">5.5 Jt+</h5>
+                  <small>Populasi</small>
+                </div>
+                <div class="col-4">
+                  <i class="fas fa-umbrella-beach fa-2x text-warning mb-2"></i>
+                  <h5 class="font-weight-bold">280+</h5>
+                  <small>Gili (Pulau Kecil)</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="alam" style="background-color: #f0f7f4">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">
+          Kekayaan Flora & Fauna Lokal
+        </h2>
+        <p class="text-center text-muted mb-5">
+          NTB berada di garis Wallacea, memiliki keanekaragaman hayati peralihan
+          Asia dan Australia.
+        </p>
+
+        <div class="row">
+          <div
+            class="col-md-6 col-lg-3 mb-4"
+            data-aos="flip-left"
+            data-aos-delay="100"
+          >
+            <div class="custom-card">
+              <div class="card-img-wrapper">
+                <img src="storage/fauna/Kawanan_Rusa.jpg" alt="Rusa Timor" />
+                <span class="badge-overlay">Fauna Maskot</span>
+              </div>
+              <div class="card-body">
+                <h5 class="font-weight-bold">Rusa Timor</h5>
+                <small class="text-success font-weight-bold"
+                  ><i>Rusa timorensis</i></small
+                >
+                <p class="card-text small mt-2">
+                  Hewan ikonik yang menjadi lambang provinsi NTB. Banyak
+                  ditemukan di Pulau Moyo dan Tambora.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-3 mb-4"
+            data-aos="flip-left"
+            data-aos-delay="200"
+          >
+            <div class="custom-card">
+              <div class="card-img-wrapper">
+                <img
+                  src="storage/fauna/Fauna-Kuda-Sumbawa-Kuat-Berpacu-dan-Menghasilkan-Susu.jpg"
+                  alt="Kuda Sumbawa"
+                />
+                <span class="badge-overlay">Khas Sumbawa</span>
+              </div>
+              <div class="card-body">
+                <h5 class="font-weight-bold">Kuda Liar Sumbawa</h5>
+                <small class="text-success font-weight-bold"
+                  ><i>Equus caballus</i></small
+                >
+                <p class="card-text small mt-2">
+                  Kuda poni yang hidup semi-liar di sabana. Terkenal
+                  menghasilkan susu kuda liar yang berkhasiat.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-3 mb-4"
+            data-aos="flip-left"
+            data-aos-delay="300"
+          >
+            <div class="custom-card">
+              <div class="card-img-wrapper">
+                <img
+                  src="storage/flora/15_juwet-buah-legendaris-yang-keberadaannya-kini-sangat-jarang-terlihat.jpg"
+                  alt="Juwet"
+                />
+                <span class="badge-overlay">Buah Lokal</span>
+              </div>
+              <div class="card-body">
+                <h5 class="font-weight-bold">Buah Juwet (Jamblang)</h5>
+                <small class="text-success font-weight-bold"
+                  ><i>Syzygium cumini</i></small
+                >
+                <p class="card-text small mt-2">
+                  Buah berwarna ungu gelap yang menyerupai anggur, rasanya sepat
+                  manis. Sering tumbuh liar di Lombok.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-3 mb-4"
+            data-aos="flip-left"
+            data-aos-delay="400"
+          >
+            <div class="custom-card">
+              <div class="card-img-wrapper">
+                <img
+                  src="storage/flora/ajan-kelicung-asal-ntb-dok-wikipedia_169.jpeg"
+                  alt="Bunga Ajang"
+                />
+                <span class="badge-overlay">Identitas</span>
+              </div>
+              <div class="card-body">
+                <h5 class="font-weight-bold">Bunga Ajan Kelicung</h5>
+                <small class="text-success font-weight-bold"
+                  ><i>Diospyros macrophylla</i></small
+                >
+                <p class="card-text small mt-2">
+                  Flora identitas provinsi NTB. Pohon penghasil kayu hitam
+                  (ebony) yang bernilai tinggi.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="wisata" class="bg-white">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">
+          Destinasi Wisata Unggulan
+        </h2>
+        <p class="text-center text-muted mb-5">
+          Menjelajahi keindahan dari ujung barat Lombok hingga timur Sumbawa.
+        </p>
+
+        <div class="mb-5">
+          <h3
+            class="font-weight-bold mb-4 pl-3 border-left border-success"
+            style="border-left-width: 5px !important; color: #004d40"
+          >
+            <i class="fas fa-map-marker-alt mr-2"></i>Pulau Lombok
+          </h3>
+          <div class="row">
+            <div class="col-md-4 mb-4" data-aos="fade-up">
+              <div class="gallery-item shadow">
+                <img
+                  src="storage/wisata/Gunung Rinjani.png"
+                  class="w-100 h-100"
+                  style="object-fit: cover"
+                  alt="Rinjani"
+                />
+                <div class="gallery-caption">
+                  <h4>Gunung Rinjani</h4>
+                  <p>
+                    Gunung berapi tertinggi kedua di Indonesia. Ikon pariwisata
+                    dengan Danau Segara Anak.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <div class="gallery-item shadow">
+                <img
+                  src="storage/wisata/Sirkuit Mandalika.png"
+                  class="w-100 h-100"
+                  style="object-fit: cover"
+                  alt="Mandalika"
+                />
+                <div class="gallery-caption">
+                  <h4>Sirkuit Mandalika</h4>
+                  <p>
+                    Tuan rumah MotoGP. Memadukan bukit hijau dan pantai biru
+                    Samudera Hindia.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <div class="gallery-item shadow">
+                <img
+                  src="storage/wisata/Gili Trawangan.jpg"
+                  class="w-100 h-100"
+                  style="object-fit: cover"
+                  alt="Gili Trawangan"
+                />
+                <div class="gallery-caption">
+                  <h4>Gili Trawangan</h4>
+                  <p>
+                    Pulau pesta dan relaksasi tanpa kendaraan bermotor. Surga
+                    bagi penyelam.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3
+            class="font-weight-bold mb-4 pl-3 border-left border-warning"
+            style="border-left-width: 5px !important; color: #ffc107"
+          >
+            <i class="fas fa-map-marker-alt mr-2"></i>Pulau Sumbawa
+          </h3>
+          <div class="row">
+            <div class="col-md-4 mb-4" data-aos="fade-up">
+              <div class="gallery-item shadow">
+                <img
+                  src="storage/wisata/Gunung Tambora.jpg"
+                  class="w-100 h-100"
+                  style="object-fit: cover"
+                  alt="Tambora"
+                />
+                <div class="gallery-caption">
+                  <h4>Gunung Tambora</h4>
+                  <p>
+                    Dikenal dengan letusan 1815 yang mengubah iklim dunia. Kini
+                    menjadi taman nasional eksotis.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+              <div class="gallery-item shadow">
+                <img
+                  src="storage/wisata/Pulau Moyo.jpg"
+                  class="w-100 h-100"
+                  style="object-fit: cover"
+                  alt="Moyo"
+                />
+                <div class="gallery-caption">
+                  <h4>Pulau Moyo</h4>
+                  <p>
+                    Air Terjun Mata Jitu yang memukau. Destinasi wisata
+                    eksklusif dunia.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+              <div class="gallery-item shadow">
+                <img
+                  src="storage/wisata/Pulau Kenawa.webp "
+                  class="w-100 h-100"
+                  style="object-fit: cover"
+                  alt="Kenawa"
+                />
+                <div class="gallery-caption">
+                  <h4>Pulau Kenawa</h4>
+                  <p>
+                    Pulau kecil tak berpenghuni dengan padang savana yang sangat
+                    fotogenik.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="kuliner" style="background-color: #fff8e1">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Jelajah Rasa (Kuliner)</h2>
+        <p class="text-center text-muted mb-5">
+          Cita rasa pedas, gurih, dan rempah yang kuat adalah ciri khas masakan
+          NTB.
+        </p>
+
+        <div class="row">
+          <div class="col-lg-6 mb-4" data-aos="fade-right">
+            <div class="card border-0 shadow h-100 flex-row">
+              <img
+                src="storage/makanandanminuman/ayam taliwang.png"
+                style="width: 40%; object-fit: cover"
+                alt="Ayam Taliwang"
+              />
+              <div class="card-body">
+                <h4 class="font-weight-bold text-danger">Ayam Taliwang</h4>
+                <p class="small text-muted">
+                  Ayam kampung muda yang dibakar dengan bumbu cabai merah
+                  kering, bawang, dan terasi. Rasanya super pedas!
+                </p>
+                <span class="badge badge-warning">Lombok</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 mb-4" data-aos="fade-left">
+            <div class="card border-0 shadow h-100 flex-row">
+              <img
+                src="storage/makanandanminuman/Sepat Sumbawa.jfif"
+                style="width: 40%; object-fit: cover"
+                alt="Sepat"
+              />
+              <div class="card-body">
+                <h4 class="font-weight-bold text-success">Sepat Sumbawa</h4>
+                <p class="small text-muted">
+                  Masakan berkuah asam segar dari ikan bakar yang dicelup ke
+                  kuah asam muda, belimbing wuluh, dan sambal tomat.
+                </p>
+                <span class="badge badge-warning">Sumbawa</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 mb-4" data-aos="fade-right">
+            <div class="card border-0 shadow h-100 flex-row">
+              <img
+                src="storage/makanandanminuman/Sate Rembiga.jpeg"
+                style="width: 40%; object-fit: cover"
+                alt="Sate Rembiga"
+              />
+              <div class="card-body">
+                <h4 class="font-weight-bold text-danger">Sate Rembiga</h4>
+                <p class="small text-muted">
+                  Sate daging sapi yang direndam bumbu pedas manis dalam waktu
+                  lama sebelum dibakar. Tanpa saus kacang!
+                </p>
+                <span class="badge badge-warning">Lombok</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 mb-4" data-aos="fade-left">
+            <div class="card border-0 shadow h-100 flex-row">
+              <img
+                src="storage/makanandanminuman/singang.jpg"
+                style="width: 40%; object-fit: cover"
+                alt="Singang"
+              />
+              <div class="card-body">
+                <h4 class="font-weight-bold text-warning">Singang</h4>
+                <p class="small text-muted">
+                  Gulai ikan khas Sumbawa dengan kuah kuning berbumbu kunyit dan
+                  asam jawa. Sangat segar.
+                </p>
+                <span class="badge badge-warning">Sumbawa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="budaya" class="bg-white">
+      <div class="container">
+        <h2 class="section-title" data-aos="fade-up">
+          Warisan Budaya & Tradisi
+        </h2>
+
+        <div class="row">
+          <div class="col-md-4 text-center p-4" data-aos="zoom-in">
+            <div
+              class="rounded-circle mx-auto mb-3 shadow overflow-hidden"
+              style="width: 150px; height: 150px"
+            >
+              <img
+                src="storage/warisan/Peresean.jpg"
+                class="w-100 h-100"
+                style="object-fit: cover"
+              />
+            </div>
+            <h5 class="font-weight-bold">Peresean</h5>
+            <p class="text-muted small">
+              Seni bela diri tradisional Suku Sasak mempertemukan dua lelaki
+              petarung (pepadu) bersenjatakan tongkat rotan dan perisai kulit
+              kerbau.
+            </p>
+          </div>
+
+          <div
+            class="col-md-4 text-center p-4"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+          >
+            <div
+              class="rounded-circle mx-auto mb-3 shadow overflow-hidden"
+              style="width: 150px; height: 150px"
+            >
+              <img
+                src="storage/warisan/Bau Nyale.jpg"
+                class="w-100 h-100"
+                style="object-fit: cover"
+              />
+            </div>
+            <h5 class="font-weight-bold">Bau Nyale</h5>
+            <p class="text-muted small">
+              Festival legenda Putri Mandalika, dimana ribuan warga turun ke
+              laut untuk menangkap cacing laut warna-warni (Nyale) setahun
+              sekali.
+            </p>
+          </div>
+
+          <div
+            class="col-md-4 text-center p-4"
+            data-aos="zoom-in"
+            data-aos-delay="200"
+          >
+            <div
+              class="rounded-circle mx-auto mb-3 shadow overflow-hidden"
+              style="width: 150px; height: 150px"
+            >
+              <img
+                src="storage/warisan/Tenun Ikat.jfif"
+                class="w-100 h-100"
+                style="object-fit: cover"
+              />
+            </div>
+            <h5 class="font-weight-bold">Tenun Ikat</h5>
+            <p class="text-muted small">
+              Kain tenun khas NTB (Songket Sasak, Tenun Sumbawa) memiliki motif
+              rumit yang dibuat manual dengan alat tenun gedogan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+   
+    <div class="row justify-content-center mt-5">
+      <div class="col-md-8 text-center">
+        <blockquote class="blockquote border p-4 rounded bg-light">
+          <p class="mb-0 font-italic">
+            "Di mana bumi dipijak, di situ langit dijunjung. Budaya Sasambo
+            (Sasak, Samawa, Mbojo) adalah harmoni keberagaman NTB."
+          </p>
+        </blockquote>
+      </div>
+    </div>
+    <footer class="bg-dark text-white py-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <h4 class="font-family-playfair mb-3">NTB Encyclopedia</h4>
+            <p class="text-muted small">
+              Portal informasi terlengkap mengenai pariwisata, budaya, dan
+              kekayaan alam Provinsi Nusa Tenggara Barat.
+            </p>
+            <div class="mt-3">
+              <a href="#" class="text-white mr-3"
+                ><i class="fab fa-facebook fa-lg"></i
+              ></a>
+              <a href="#" class="text-white mr-3"
+                ><i class="fab fa-instagram fa-lg"></i
+              ></a>
+              <a href="#" class="text-white mr-3"
+                ><i class="fab fa-youtube fa-lg"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h5 class="mb-3">Tautan Cepat</h5>
+            <ul class="list-unstyled text-muted small">
+              <li>
+                <a href="#wisata" class="text-muted">Destinasi Populer</a>
+              </li>
+              <li>
+                <a href="#kuliner" class="text-muted">Kuliner Wajib Coba</a>
+              </li>
+              <li>
+                <a
+                  href="https://ntbprov.go.id"
+                  target="_blank"
+                  class="text-muted"
+                  >Pemerintah Prov. NTB</a
+                >
+              </li>
+              <li><a href="#" class="text-muted">Event Kalender</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h5 class="mb-3">Galeri Instagram</h5>
+            <div class="row px-2">
+              <div class="col-4 p-1">
+                <img
+                  src="https://via.placeholder.com/100/004d40/FFFFFF?text=NTB1"
+                  class="img-fluid rounded"
+                />
+              </div>
+              <div class="col-4 p-1">
+                <img
+                  src="https://via.placeholder.com/100/ffc107/000000?text=NTB2"
+                  class="img-fluid rounded"
+                />
+              </div>
+              <div class="col-4 p-1">
+                <img
+                  src="https://via.placeholder.com/100/004d40/FFFFFF?text=NTB3"
+                  class="img-fluid rounded"
+                />
+              </div>
+              <div class="col-4 p-1">
+                <img
+                  src="https://via.placeholder.com/100/ffc107/000000?text=NTB4"
+                  class="img-fluid rounded"
+                />
+              </div>
+              <div class="col-4 p-1">
+                <img
+                  src="https://via.placeholder.com/100/004d40/FFFFFF?text=NTB5"
+                  class="img-fluid rounded"
+                />
+              </div>
+              <div class="col-4 p-1">
+                <img
+                  src="https://via.placeholder.com/100/ffc107/000000?text=NTB6"
+                  class="img-fluid rounded"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="border-top border-secondary pt-4 text-center">
+          <small
+            >&copy; 2025 Wonderful West Nusa Tenggara. All Rights
+            Reserved.</small
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script>
+      $(document).ready(function () {
+        // Inisialisasi Animate On Scroll (AOS)
+        AOS.init({
+          duration: 1000,
+          once: true,
+        });
+
+        // Smooth Scroll untuk Anchor Link
+        $('a[href^="#"]').on("click", function (event) {
+          var target = $(this.getAttribute("href"));
+          if (target.length) {
+            event.preventDefault();
+            $("html, body")
+              .stop()
+              .animate(
+                {
+                  scrollTop: target.offset().top - 70,
+                },
+                1000
+              );
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
